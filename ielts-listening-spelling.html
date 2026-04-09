@@ -76,8 +76,20 @@ tr:nth-child(even) td{background:var(--g50)}
 .ai2 .ano{color:var(--g600);font-size:12px}
 .ba{margin-top:16px;padding:8px 20px;background:var(--s);color:#fff;border:none;border-radius:var(--r);cursor:pointer;font-size:13px;font-weight:600}
 .ba:hover{opacity:.85}
-@media print{
-  .np,.np *,#toast{display:none!important}
+/* 播放按钮 */
+.pbtn{padding:3px 10px;border-radius:5px;border:1px solid #3b82f6;background:#1e3a5f;color:#93c5fd;cursor:pointer;font-size:12px;font-weight:600;transition:all .15s;white-space:nowrap}
+.pbtn:hover{background:#2563eb;color:#fff;border-color:#2563eb}
+.pbtn-off{border-color:#334155;background:transparent;color:#475569;cursor:default}
+.pbtn-off:hover{background:transparent;color:#475569;border-color:#334155}
+.pbtn-active{background:#2563eb;color:#fff;border-color:#60a5fa}
+/* 顺序播放当前词卡高亮 */
+.wc.playing{border-color:#f59e0b!important;background:#fffbeb!important;box-shadow:0 0 0 3px rgba(245,158,11,.3)!important;transform:scale(1.04)!important;z-index:2;position:relative}
+.wc.playing::after{opacity:1!important;content:"▶"!important;color:#f59e0b}
+.lc.playing{border-color:#f59e0b!important;background:#fffbeb!important;box-shadow:0 0 0 3px rgba(245,158,11,.3)!important}
+/* 播放进度条（页面顶部细线） */
+#play-progressbar{position:fixed;top:50px;left:0;height:3px;background:linear-gradient(90deg,#3b82f6,#10b981);width:0%;transition:width .3s;z-index:1000;pointer-events:none}
+@media print{#play-progressbar{display:none}}
+
   .page{padding:20px}.tc{display:block!important}.ans{display:block!important}.ba{display:none}
   body{font-size:12px}.sec{break-inside:avoid}.spk{cursor:default!important}
   @page{margin:15mm 10mm}
@@ -86,6 +98,7 @@ tr:nth-child(even) td{background:var(--g50)}
 </head>
 <body>
 <div id="toast"></div>
+<div id="play-progressbar"></div>
 <div class="np">
   <div class="bl">
     <div><div class="ttl">🎧 雅思听力拼写专项手册</div><div class="sub">Section 1–4 全场景 · 点击词卡即可朗读</div></div>
@@ -94,10 +107,30 @@ tr:nth-child(even) td{background:var(--g50)}
       <button onclick="switchTab('qz',this)">✏️ 专项练习</button>
     </div>
   </div>
-  <div style="display:flex;gap:8px;align-items:center">
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <div class="as"><span>口音：</span>
       <button class="ab active" onclick="setAcc('en-GB',this)">🇬🇧 英式</button>
       <button class="ab" onclick="setAcc('en-US',this)">🇺🇸 美式</button>
+    </div>
+    <!-- 顺序播放控制区 -->
+    <div id="player-bar" style="display:flex;align-items:center;gap:6px;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:4px 10px">
+      <button id="btn-play"  class="pbtn" onclick="playerPlay()"  title="顺序播放所有词卡">▶ 播放</button>
+      <button id="btn-pause" class="pbtn pbtn-off" onclick="playerPause()" title="暂停">⏸</button>
+      <button id="btn-stop"  class="pbtn pbtn-off" onclick="playerStop()"  title="停止">⏹</button>
+      <div style="width:1px;height:16px;background:#334155"></div>
+      <span id="player-info" style="font-size:11px;color:#94a3b8;white-space:nowrap">共 <span id="player-total">-</span> 词</span>
+      <span id="player-progress" style="font-size:11px;color:#38bdf8;white-space:nowrap;display:none">
+        <span id="player-cur">0</span> / <span id="player-tot2">0</span>
+      </span>
+      <div style="width:1px;height:16px;background:#334155"></div>
+      <div class="as" style="gap:4px;font-size:11px">
+        <span style="color:#94a3b8">间隔:</span>
+        <select id="player-interval" style="background:#1e293b;color:#cbd5e1;border:1px solid #475569;border-radius:4px;padding:2px 4px;font-size:11px;cursor:pointer">
+          <option value="300">快</option>
+          <option value="700" selected>中</option>
+          <option value="1200">慢</option>
+        </select>
+      </div>
     </div>
     <button class="btn bt" onclick="toggleAll()">👁 显示/隐藏答案</button>
     <button class="btn bp" onclick="window.print()">🖨 打印全部</button>
@@ -780,6 +813,7 @@ tr:nth-child(even) td{background:var(--g50)}
 </div>
 
 <script>
+/* ========== TTS 核心 ========== */
 let acc = 'en-GB';
 function setAcc(lang, btn) {
   acc = lang;
@@ -787,9 +821,11 @@ function setAcc(lang, btn) {
   btn.classList.add('active');
   showToast(lang === 'en-GB' ? '🇬🇧 已切换为英式发音' : '🇺🇸 已切换为美式发音');
 }
-function speak(text, el) {
-  if (!window.speechSynthesis) { showToast('⚠️ 浏览器不支持语音'); return; }
+
+function speakWord(text, el, onEnd) {
+  if (!window.speechSynthesis) { onEnd && onEnd(); return; }
   window.speechSynthesis.cancel();
+  // 清除所有高亮
   document.querySelectorAll('.sp').forEach(e => e.classList.remove('sp'));
   const u = new SpeechSynthesisUtterance(text);
   u.lang = acc; u.rate = 0.88; u.pitch = 1;
@@ -799,20 +835,26 @@ function speak(text, el) {
            || vs.find(v => v.lang.startsWith('en-US') && acc==='en-US')
            || vs.find(v => v.lang.startsWith('en'));
   if (v) u.voice = v;
-  if (el) { el.classList.add('sp'); u.onend = u.onerror = () => el.classList.remove('sp'); }
+  if (el) {
+    el.classList.add('sp');
+    u.onend = u.onerror = () => { el.classList.remove('sp'); onEnd && onEnd(); };
+  } else { u.onend = u.onerror = () => { onEnd && onEnd(); }; }
   window.speechSynthesis.speak(u);
 }
+
 let toastT;
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800);
 }
+
 function bindCards() {
   document.querySelectorAll('[data-speak]').forEach(card => {
     card.addEventListener('click', function(e) {
+      if (playerState === 'playing') return; // 播放中不响应单击
       e.stopPropagation();
-      speak(this.getAttribute('data-speak'), this);
+      speakWord(this.getAttribute('data-speak'), this);
       showToast('🔊 ' + this.getAttribute('data-speak'));
     });
   });
@@ -820,21 +862,160 @@ function bindCards() {
     el.classList.add('spk'); el.title = '点击朗读';
     el.addEventListener('click', function(e) {
       e.stopPropagation();
-      speak(this.textContent.trim(), this);
+      speakWord(this.textContent.trim(), this);
       showToast('🔊 ' + this.textContent.trim());
     });
   });
+  // 统计词卡总数
+  const total = document.querySelectorAll('[data-speak]').length;
+  document.getElementById('player-total').textContent = total;
+  document.getElementById('player-tot2').textContent = total;
 }
+
 if (window.speechSynthesis) {
   if (window.speechSynthesis.getVoices().length > 0) bindCards();
-  else { window.speechSynthesis.onvoiceschanged = bindCards; setTimeout(bindCards, 500); }
+  else { window.speechSynthesis.onvoiceschanged = bindCards; setTimeout(bindCards, 600); }
 } else bindCards();
+
+/* ========== 顺序播放器 ========== */
+let playerState = 'stopped'; // 'stopped' | 'playing' | 'paused'
+let playerIndex = 0;
+let playerCards = [];
+let playerTimer = null;
+
+function getPlayerCards() {
+  // 只取当前激活 Tab 里的词卡
+  const activeTab = document.querySelector('.tc.active');
+  return Array.from(activeTab ? activeTab.querySelectorAll('[data-speak]') : []);
+}
+
+function updatePlayerUI() {
+  const btnPlay  = document.getElementById('btn-play');
+  const btnPause = document.getElementById('btn-pause');
+  const btnStop  = document.getElementById('btn-stop');
+  const progEl   = document.getElementById('player-progress');
+  const infoEl   = document.getElementById('player-info');
+
+  if (playerState === 'playing') {
+    btnPlay.textContent  = '▶ 播放中';
+    btnPlay.className    = 'pbtn pbtn-active';
+    btnPause.className   = 'pbtn';
+    btnPause.textContent = '⏸ 暂停';
+    btnStop.className    = 'pbtn';
+    progEl.style.display = 'inline';
+    infoEl.style.display = 'none';
+    document.getElementById('player-cur').textContent = playerIndex + 1;
+  } else if (playerState === 'paused') {
+    btnPlay.textContent  = '▶ 继续';
+    btnPlay.className    = 'pbtn';
+    btnPause.textContent = '⏸ 已暂停';
+    btnPause.className   = 'pbtn pbtn-active';
+    btnStop.className    = 'pbtn';
+    progEl.style.display = 'inline';
+    infoEl.style.display = 'none';
+  } else {
+    btnPlay.textContent  = '▶ 播放';
+    btnPlay.className    = 'pbtn';
+    btnPause.textContent = '⏸';
+    btnPause.className   = 'pbtn pbtn-off';
+    btnStop.className    = 'pbtn pbtn-off';
+    progEl.style.display = 'none';
+    infoEl.style.display = 'inline';
+  }
+}
+
+function updateProgressBar() {
+  const pct = playerCards.length ? ((playerIndex + 1) / playerCards.length * 100).toFixed(1) : 0;
+  document.getElementById('play-progressbar').style.width = pct + '%';
+}
+
+function clearPlayingHighlight() {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+}
+
+function playNext() {
+  if (playerState !== 'playing') return;
+  if (playerIndex >= playerCards.length) {
+    // 播放完毕
+    playerStop();
+    showToast('✅ 全部播放完毕！');
+    document.getElementById('play-progressbar').style.width = '100%';
+    setTimeout(() => { document.getElementById('play-progressbar').style.width = '0%'; }, 1500);
+    return;
+  }
+
+  clearPlayingHighlight();
+  const card = playerCards[playerIndex];
+  card.classList.add('playing');
+  // 滚动到当前词卡
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  document.getElementById('player-cur').textContent = playerIndex + 1;
+  updateProgressBar();
+  showToast(`▶ ${playerIndex + 1}/${playerCards.length}  ${card.getAttribute('data-speak')}`);
+
+  const interval = parseInt(document.getElementById('player-interval').value, 10);
+
+  speakWord(card.getAttribute('data-speak'), null, () => {
+    card.classList.remove('playing');
+    if (playerState !== 'playing') return;
+    playerIndex++;
+    playerTimer = setTimeout(playNext, interval);
+  });
+}
+
+function playerPlay() {
+  if (playerState === 'paused') {
+    // 继续
+    playerState = 'playing';
+    updatePlayerUI();
+    playNext();
+    return;
+  }
+  // 全新播放
+  playerCards = getPlayerCards();
+  if (!playerCards.length) { showToast('⚠️ 当前页面没有词卡'); return; }
+  playerIndex = 0;
+  playerState = 'playing';
+  document.getElementById('player-tot2').textContent = playerCards.length;
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  updatePlayerUI();
+  playNext();
+}
+
+function playerPause() {
+  if (playerState !== 'playing') return;
+  playerState = 'paused';
+  clearTimeout(playerTimer);
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  clearPlayingHighlight();
+  updatePlayerUI();
+}
+
+function playerStop() {
+  playerState = 'stopped';
+  clearTimeout(playerTimer);
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  clearPlayingHighlight();
+  playerIndex = 0;
+  document.getElementById('play-progressbar').style.width = '0%';
+  updatePlayerUI();
+}
+
+/* ========== Tab切换 ========== */
 function switchTab(id, btn) {
+  playerStop(); // 切换Tab时停止播放
   document.querySelectorAll('.tc').forEach(e => e.classList.remove('active'));
   document.querySelectorAll('.nt button').forEach(b => b.classList.remove('active'));
   document.getElementById('tab-' + id).classList.add('active');
   btn.classList.add('active');
+  // 更新词卡总数
+  const total = document.querySelector('.tc.active').querySelectorAll('[data-speak]').length;
+  document.getElementById('player-total').textContent = total;
+  document.getElementById('player-tot2').textContent = total;
 }
+
+/* ========== 答案显示 ========== */
 function toggleSec(id) {
   const el = document.getElementById(id);
   el.classList.toggle('visible');
@@ -844,11 +1025,12 @@ function toggleSec(id) {
     el.querySelectorAll('.av:not(.spk)').forEach(ev => {
       ev.classList.add('spk'); ev.title = '点击朗读';
       ev.addEventListener('click', function(e) {
-        e.stopPropagation(); speak(this.textContent.trim(), this); showToast('🔊 ' + this.textContent.trim());
+        e.stopPropagation(); speakWord(this.textContent.trim(), this); showToast('🔊 ' + this.textContent.trim());
       });
     });
   } else { btn.textContent = '✅ 显示答案'; btn.style.background = '#057a55'; }
 }
+
 function toggleAll() {
   document.querySelectorAll('.ans').forEach(el => el.classList.toggle('visible'));
   document.querySelectorAll('.ba').forEach(btn => {
