@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雅思听力拼写专项 · 词表+练习</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#1a56db;--pl:#e8f0fe;--d:#e02424;--w:#d97706;--s:#057a55;--g50:#f9fafb;--g200:#e5e7eb;--g600:#4b5563;--g800:#1f2937;--r:8px}
+body{font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;font-size:14px;color:var(--g800);background:#fff;line-height:1.6}
+.np{position:fixed;top:0;left:0;right:0;z-index:999;background:#1e293b;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 24px;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.2);flex-wrap:wrap}
+.bl{display:flex;align-items:center;gap:12px}
+.ttl{font-size:15px;font-weight:600}.sub{font-size:12px;color:#94a3b8}
+.btn{padding:6px 16px;border-radius:6px;border:none;cursor:pointer;font-size:13px;font-weight:500;transition:opacity .15s}
+.btn:hover{opacity:.85}.bp{background:#3b82f6;color:#fff}.bt{background:#334155;color:#cbd5e1}
+.nt{display:flex;gap:4px}
+.nt button{padding:5px 14px;border-radius:6px;cursor:pointer;font-size:13px;color:#94a3b8;border:none;background:transparent;transition:all .15s}
+.nt button.active{background:#3b82f6;color:#fff}.nt button:hover:not(.active){background:#334155;color:#fff}
+.as{display:flex;align-items:center;gap:6px;font-size:12px;color:#94a3b8}
+.ab{padding:3px 10px;border-radius:4px;border:1px solid #475569;background:transparent;color:#94a3b8;cursor:pointer;font-size:12px;transition:all .12s}
+.ab.active{background:#3b82f6;color:#fff;border-color:#3b82f6}
+.page{max-width:960px;margin:0 auto;padding:80px 24px 60px}
+.ph{margin-bottom:28px;border-bottom:2px solid var(--p);padding-bottom:14px}
+.ph h1{font-size:22px;color:var(--p);margin-bottom:4px}.ph p{font-size:13px;color:var(--g600)}
+.tc{display:none}.tc.active{display:block}
+.sec{margin-bottom:40px}
+.st{font-size:16px;font-weight:700;padding:8px 14px;border-left:4px solid var(--p);background:var(--pl);margin-bottom:16px;border-radius:0 var(--r) var(--r) 0}
+.ss{font-size:13px;font-weight:600;color:var(--g600);margin:16px 0 10px;padding-bottom:4px;border-bottom:1px dashed var(--g200)}
+.wg{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:7px}
+.wgl{grid-template-columns:repeat(auto-fill,minmax(195px,1fr))}
+.wc{background:var(--g50);border:1px solid var(--g200);border-radius:var(--r);padding:8px 12px;display:flex;flex-direction:column;gap:2px;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s;position:relative}
+.wc:hover{border-color:var(--p);box-shadow:0 2px 8px rgba(26,86,219,.18);transform:translateY(-1px)}
+.wc:active{transform:scale(.96)}
+.wc.sp{border-color:#10b981;background:#ecfdf5;box-shadow:0 0 0 3px rgba(16,185,129,.25)}
+.wc::after{content:"🔊";position:absolute;top:4px;right:6px;font-size:10px;opacity:0;transition:opacity .15s;pointer-events:none}
+.wc:hover::after{opacity:.5}.wc.sp::after{opacity:1}
+.wc .en{font-size:14px;font-weight:600;color:var(--g800);font-family:"Courier New",monospace}
+.wc .zh{font-size:11px;color:var(--g600)}.wc .nt2{font-size:11px;color:var(--d);font-style:italic}
+.ag{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin-bottom:16px}
+.lc{border:1px solid var(--g200);border-radius:6px;padding:6px 4px;text-align:center;background:var(--g50);cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s;position:relative}
+.lc:hover{border-color:var(--p);box-shadow:0 2px 8px rgba(26,86,219,.18);transform:translateY(-1px)}
+.lc.sp{border-color:#10b981;background:#ecfdf5;box-shadow:0 0 0 3px rgba(16,185,129,.25)}
+.lc::after{content:"🔊";position:absolute;top:2px;right:3px;font-size:9px;opacity:0;pointer-events:none;transition:opacity .15s}
+.lc:hover::after{opacity:.5}.lc.sp::after{opacity:1}
+.lc .lt{font-size:18px;font-weight:700;font-family:"Courier New",monospace}
+.lc .ph2{font-size:10px;color:var(--g600);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}
+th{background:var(--p);color:#fff;padding:8px 12px;text-align:left;font-weight:600}
+td{padding:7px 12px;border-bottom:1px solid var(--g200)}
+tr:nth-child(even) td{background:var(--g50)}
+.hl{color:var(--d);font-weight:700}.mn{font-family:"Courier New",monospace;font-size:13px}
+.al{padding:10px 14px;border-radius:var(--r);font-size:13px;margin:12px 0;display:flex;align-items:flex-start;gap:8px}
+.aw{background:#fffbeb;border-left:4px solid var(--w);color:#92400e}
+.atp{background:#ecfdf5;border-left:4px solid var(--s);color:#065f46}
+.ai{background:#eff6ff;border-left:4px solid var(--p);color:#1e40af}
+.spk{cursor:pointer;border-radius:4px;padding:1px 4px;transition:background .12s}
+.spk:hover{background:var(--pl)}.spk.sp{background:#ecfdf5;color:#065f46;font-weight:700}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:8px 18px;border-radius:20px;font-size:13px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:9999;white-space:nowrap}
+#toast.show{opacity:1}
+.qi2{background:var(--pl);border-radius:var(--r);padding:14px 18px;margin-bottom:24px;font-size:13px;color:var(--p);border:1px solid #c7d7fa}
+.qs{margin-bottom:32px}
+.qst{font-size:15px;font-weight:700;background:#1e293b;color:#fff;padding:8px 14px;border-radius:var(--r) var(--r) 0 0}
+.qb{border:1px solid var(--g200);border-top:none;border-radius:0 0 var(--r) var(--r);padding:16px}
+.qi{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px dashed var(--g200)}
+.qi:last-child{border-bottom:none}
+.qn{min-width:28px;height:28px;background:var(--p);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.qt{flex:1;font-size:14px;line-height:1.8}.qt strong{font-family:"Courier New",monospace}
+.bk{display:inline-block;width:140px;border-bottom:2px solid var(--g800);margin:0 4px;vertical-align:bottom;height:20px}
+.bks{width:80px}.bkl{width:220px}
+.ans{display:none;margin-top:20px}.ans.visible{display:block}
+.ant{font-size:13px;font-weight:700;color:var(--s);padding:8px 14px;background:#ecfdf5;border-radius:var(--r) var(--r) 0 0;border:1px solid #a7f3d0}
+.anb{background:var(--g50);border:1px solid #a7f3d0;border-top:none;border-radius:0 0 var(--r) var(--r);padding:14px 16px}
+.ai2{display:flex;gap:10px;padding:5px 0;font-size:13px}
+.ai2 .an{min-width:24px;font-weight:700;color:var(--p)}
+.ai2 .av{font-family:"Courier New",monospace;font-weight:700;color:var(--s)}
+.ai2 .ano{color:var(--g600);font-size:12px}
+.ba{margin-top:16px;padding:8px 20px;background:var(--s);color:#fff;border:none;border-radius:var(--r);cursor:pointer;font-size:13px;font-weight:600}
+.ba:hover{opacity:.85}
+@media print{
+  .np,.np *,#toast{display:none!important}
+  .page{padding:20px}.tc{display:block!important}.ans{display:block!important}.ba{display:none}
+  body{font-size:12px}.sec{break-inside:avoid}.spk{cursor:default!important}
+  @page{margin:15mm 10mm}
+}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div class="np">
+  <div class="bl">
+    <div><div class="ttl">🎧 雅思听力拼写专项手册</div><div class="sub">Section 1–4 全场景 · 点击词卡即可朗读</div></div>
+    <div class="nt">
+      <button class="active" onclick="switchTab('wl',this)">📋 词表清单</button>
+      <button onclick="switchTab('qz',this)">✏️ 专项练习</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <div class="as"><span>口音：</span>
+      <button class="ab active" onclick="setAcc('en-GB',this)">🇬🇧 英式</button>
+      <button class="ab" onclick="setAcc('en-US',this)">🇺🇸 美式</button>
+    </div>
+    <button class="btn bt" onclick="toggleAll()">👁 显示/隐藏答案</button>
+    <button class="btn bp" onclick="window.print()">🖨 打印全部</button>
+  </div>
+</div>
+<div class="page">
+<div class="ph"><h1>🎧 雅思听力拼写专项手册</h1>
+<p>目标：7分 | Section 1–4 全场景覆盖 | 2026年4月 | 🔊 点击任意词卡朗读，顶栏可切换英式/美式口音</p></div>
+<div id="tab-wl" class="tc active">
+<div class="sec"><div class="st">🔢 一、数字系统</div>
+<div class="ss">基数词 1–20</div><div class="wg">
+<div class="wc" data-speak="one"><span class="en">one</span></div>
+<div class="wc" data-speak="two"><span class="en">two</span></div>
+<div class="wc" data-speak="three"><span class="en">three</span></div>
+<div class="wc" data-speak="four"><span class="en">four</span></div>
+<div class="wc" data-speak="five"><span class="en">five</span></div>
+<div class="wc" data-speak="six"><span class="en">six</span></div>
+<div class="wc" data-speak="seven"><span class="en">seven</span></div>
+<div class="wc" data-speak="eight"><span class="en">eight</span><span class="nt2">注意gh</span></div>
+<div class="wc" data-speak="nine"><span class="en">nine</span></div>
+<div class="wc" data-speak="ten"><span class="en">ten</span></div>
+<div class="wc" data-speak="eleven"><span class="en">eleven</span></div>
+<div class="wc" data-speak="twelve"><span class="en">twelve</span></div>
+<div class="wc" data-speak="thirteen"><span class="en">thirteen</span><span class="nt2">vs thirty</span></div>
+<div class="wc" data-speak="fourteen"><span class="en">fourteen</span></div>
+<div class="wc" data-speak="fifteen"><span class="en">fifteen</span><span class="nt2">fif-不是five-</span></div>
+<div class="wc" data-speak="sixteen"><span class="en">sixteen</span></div>
+<div class="wc" data-speak="seventeen"><span class="en">seventeen</span></div>
+<div class="wc" data-speak="eighteen"><span class="en">eighteen</span></div>
+<div class="wc" data-speak="nineteen"><span class="en">nineteen</span></div>
+<div class="wc" data-speak="twenty"><span class="en">twenty</span></div>
+</div>
+<div class="ss">整十数</div><div class="wg">
+<div class="wc" data-speak="twenty"><span class="en">twenty</span></div>
+<div class="wc" data-speak="thirty"><span class="en">thirty</span><span class="nt2">vs thirteen</span></div>
+<div class="wc" data-speak="forty"><span class="en">forty</span><span class="nt2">⚠️无u！最高频</span></div>
+<div class="wc" data-speak="fifty"><span class="en">fifty</span><span class="nt2">vs fifteen</span></div>
+<div class="wc" data-speak="sixty"><span class="en">sixty</span></div>
+<div class="wc" data-speak="seventy"><span class="en">seventy</span></div>
+<div class="wc" data-speak="eighty"><span class="en">eighty</span></div>
+<div class="wc" data-speak="ninety"><span class="en">ninety</span><span class="nt2">去e</span></div>
+<div class="wc" data-speak="hundred"><span class="en">hundred</span></div>
+<div class="wc" data-speak="thousand"><span class="en">thousand</span></div>
+<div class="wc" data-speak="million"><span class="en">million</span></div>
+<div class="wc" data-speak="billion"><span class="en">billion</span></div>
+</div>
+<div class="al aw">⚠️ <strong>forty</strong>（40）没有u，是最高频拼写错误！<strong>thirteen vs thirty</strong>：-teen重读末尾，-ty重读前面。</div>
+<div class="ss">序数词（易错）</div>
+<table><tr><th>基数词</th><th>序数词</th><th>规律</th></tr>
+<tr><td>one</td><td class="mn hl">first</td><td>完全不规则</td></tr>
+<tr><td>two</td><td class="mn hl">second</td><td>完全不规则</td></tr>
+<tr><td>three</td><td class="mn hl">third</td><td>完全不规则</td></tr>
+<tr><td>four</td><td class="mn hl">fourth</td><td>+th</td></tr>
+<tr><td>five</td><td class="mn hl">fifth</td><td>去e，v→f</td></tr>
+<tr><td>six</td><td class="mn hl">sixth</td><td>+th</td></tr>
+<tr><td>seven</td><td class="mn hl">seventh</td><td>+th</td></tr>
+<tr><td>eight</td><td class="mn hl">eighth</td><td>只有一个t！</td></tr>
+<tr><td>nine</td><td class="mn hl">ninth</td><td>去掉e</td></tr>
+<tr><td>ten</td><td class="mn hl">tenth</td><td>+th</td></tr>
+<tr><td>twelve</td><td class="mn hl">twelfth</td><td>去e，v→f</td></tr>
+<tr><td>twenty</td><td class="mn hl">twentieth</td><td>y→ieth</td></tr>
+<tr><td>thirty</td><td class="mn hl">thirtieth</td><td>y→ieth</td></tr>
+<tr><td>forty</td><td class="mn hl">fortieth</td><td>y→ieth，注意无u</td></tr>
+</table>
+<div class="ss">电话特殊读法</div>
+<table><tr><th>读法</th><th>含义</th><th>示例</th></tr>
+<tr><td class="mn hl">oh / zero</td><td>数字0</td><td>07700 → oh-seven-seven-oh-oh</td></tr>
+<tr><td class="mn hl">double</td><td>连续两个相同数字</td><td>double 3 = 33</td></tr>
+<tr><td class="mn hl">treble / triple</td><td>连续三个相同数字</td><td>treble 9 = 999</td></tr>
+<tr><td class="mn hl">nought</td><td>英式0（书面）</td><td>0.5 = nought point five</td></tr>
+</table>
+<div class="ss">小数/分数/百分比</div><div class="wg">
+<div class="wc" data-speak="point"><span class="en">point</span><span class="zh">小数点</span></div>
+<div class="wc" data-speak="nought"><span class="en">nought</span><span class="zh">英式0</span></div>
+<div class="wc" data-speak="half"><span class="en">half</span><span class="zh">½</span></div>
+<div class="wc" data-speak="quarter"><span class="en">quarter</span><span class="zh">¼</span></div>
+<div class="wc" data-speak="third"><span class="en">third</span><span class="zh">⅓</span></div>
+<div class="wc" data-speak="percent"><span class="en">percent</span><span class="zh">%</span></div>
+<div class="wc" data-speak="approximately"><span class="en">approximately</span><span class="zh">大约</span></div>
+<div class="wc" data-speak="roughly"><span class="en">roughly</span><span class="zh">粗略地</span></div>
+</div>
+<div class="ss">年份读法</div>
+<table><tr><th>年份</th><th>英文读法</th></tr>
+<tr><td>1998</td><td>nineteen ninety-eight</td></tr>
+<tr><td>2000</td><td>two thousand</td></tr>
+<tr><td>2005</td><td>two thousand and five</td></tr>
+<tr><td>2010</td><td>twenty ten</td></tr>
+<tr><td>2026</td><td>twenty twenty-six</td></tr>
+</table></div>
+<div class="sec"><div class="st">📅 二、时间与日期</div>
+<div class="ss">12个月份</div><div class="wg">
+<div class="wc" data-speak="January"><span class="en">January</span><span class="zh">1月</span></div>
+<div class="wc" data-speak="February"><span class="en">February</span><span class="zh">2月</span><span class="nt2">r不要丢</span></div>
+<div class="wc" data-speak="March"><span class="en">March</span><span class="zh">3月</span></div>
+<div class="wc" data-speak="April"><span class="en">April</span><span class="zh">4月</span></div>
+<div class="wc" data-speak="May"><span class="en">May</span><span class="zh">5月</span></div>
+<div class="wc" data-speak="June"><span class="en">June</span><span class="zh">6月</span></div>
+<div class="wc" data-speak="July"><span class="en">July</span><span class="zh">7月</span></div>
+<div class="wc" data-speak="August"><span class="en">August</span><span class="zh">8月</span></div>
+<div class="wc" data-speak="September"><span class="en">September</span><span class="zh">9月</span><span class="nt2">有t</span></div>
+<div class="wc" data-speak="October"><span class="en">October</span><span class="zh">10月</span></div>
+<div class="wc" data-speak="November"><span class="en">November</span><span class="zh">11月</span></div>
+<div class="wc" data-speak="December"><span class="en">December</span><span class="zh">12月</span></div>
+</div>
+<div class="ss">7天</div><div class="wg">
+<div class="wc" data-speak="Monday"><span class="en">Monday</span><span class="zh">周一</span></div>
+<div class="wc" data-speak="Tuesday"><span class="en">Tuesday</span><span class="zh">周二</span></div>
+<div class="wc" data-speak="Wednesday"><span class="en">Wednesday</span><span class="zh">周三</span><span class="nt2">发音无n</span></div>
+<div class="wc" data-speak="Thursday"><span class="en">Thursday</span><span class="zh">周四</span></div>
+<div class="wc" data-speak="Friday"><span class="en">Friday</span><span class="zh">周五</span></div>
+<div class="wc" data-speak="Saturday"><span class="en">Saturday</span><span class="zh">周六</span></div>
+<div class="wc" data-speak="Sunday"><span class="en">Sunday</span><span class="zh">周日</span></div>
+</div>
+<div class="ss">时间表达</div>
+<table><tr><th>英文说法</th><th>含义</th><th>书写</th></tr>
+<tr><td>quarter past three</td><td>3点15分</td><td>3:15</td></tr>
+<tr><td>half past two</td><td>2点30分</td><td>2:30</td></tr>
+<tr><td>quarter to five</td><td>4点45分</td><td>4:45</td></tr>
+<tr><td>ten to eight</td><td>7点50分</td><td>7:50</td></tr>
+<tr><td>noon / midday</td><td>正午</td><td>12:00</td></tr>
+<tr><td>midnight</td><td>午夜</td><td>00:00</td></tr>
+<tr><td>a.m. / p.m.</td><td>上午/下午</td><td>9 a.m.</td></tr>
+</table></div>
+<div class="sec"><div class="st">🔤 三、26字母发音 & 易混组</div>
+<div class="ag">
+<div class="lc" data-speak="ay"><div class="lt">A</div><div class="ph2">/eɪ/</div></div>
+<div class="lc" data-speak="bee"><div class="lt">B</div><div class="ph2">/biː/</div></div>
+<div class="lc" data-speak="see"><div class="lt">C</div><div class="ph2">/siː/</div></div>
+<div class="lc" data-speak="dee"><div class="lt">D</div><div class="ph2">/diː/</div></div>
+<div class="lc" data-speak="ee"><div class="lt">E</div><div class="ph2">/iː/</div></div>
+<div class="lc" data-speak="ef"><div class="lt">F</div><div class="ph2">/ef/</div></div>
+<div class="lc" data-speak="jee"><div class="lt">G</div><div class="ph2">/dʒiː/</div></div>
+<div class="lc" data-speak="aitch"><div class="lt">H</div><div class="ph2">/eɪtʃ/</div></div>
+<div class="lc" data-speak="eye"><div class="lt">I</div><div class="ph2">/aɪ/</div></div>
+<div class="lc" data-speak="jay"><div class="lt">J</div><div class="ph2">/dʒeɪ/</div></div>
+<div class="lc" data-speak="kay"><div class="lt">K</div><div class="ph2">/keɪ/</div></div>
+<div class="lc" data-speak="el"><div class="lt">L</div><div class="ph2">/el/</div></div>
+<div class="lc" data-speak="em"><div class="lt">M</div><div class="ph2">/em/</div></div>
+<div class="lc" data-speak="en"><div class="lt">N</div><div class="ph2">/en/</div></div>
+<div class="lc" data-speak="oh"><div class="lt">O</div><div class="ph2">/əʊ/</div></div>
+<div class="lc" data-speak="pee"><div class="lt">P</div><div class="ph2">/piː/</div></div>
+<div class="lc" data-speak="cue"><div class="lt">Q</div><div class="ph2">/kjuː/</div></div>
+<div class="lc" data-speak="ar"><div class="lt">R</div><div class="ph2">/ɑː/</div></div>
+<div class="lc" data-speak="ess"><div class="lt">S</div><div class="ph2">/es/</div></div>
+<div class="lc" data-speak="tee"><div class="lt">T</div><div class="ph2">/tiː/</div></div>
+<div class="lc" data-speak="you"><div class="lt">U</div><div class="ph2">/juː/</div></div>
+<div class="lc" data-speak="vee"><div class="lt">V</div><div class="ph2">/viː/</div></div>
+<div class="lc" data-speak="double you"><div class="lt">W</div><div class="ph2">/dʌbljuː/</div></div>
+<div class="lc" data-speak="ex"><div class="lt">X</div><div class="ph2">/eks/</div></div>
+<div class="lc" data-speak="why"><div class="lt">Y</div><div class="ph2">/waɪ/</div></div>
+<div class="lc" data-speak="zed"><div class="lt">Z</div><div class="ph2">/zed/英</div></div>
+</div>
+<div class="ss">易混字母组</div>
+<table><tr><th>混淆组</th><th>字母</th><th>区分方法</th></tr>
+<tr><td>元音易混</td><td class="mn hl">A / E / I</td><td>A=/eɪ/；E=/iː/；I=/aɪ/</td></tr>
+<tr><td>辅音易混</td><td class="mn hl">B / D / T / V</td><td>看开头辅音，结尾均为 -iː</td></tr>
+<tr><td>辅音易混</td><td class="mn hl">G / J</td><td>G=dʒiː结尾iː；J=dʒeɪ结尾eɪ</td></tr>
+<tr><td>辅音易混</td><td class="mn hl">M / N</td><td>M=em；N=en — 看结尾辅音</td></tr>
+<tr><td>辅音易混</td><td class="mn hl">S / F / X</td><td>S=es；F=ef；X=eks — 长度递增</td></tr>
+<tr><td>特殊发音</td><td class="mn hl">H / W / Z</td><td>H=aitch；W=double-u；Z=zed（英式）</td></tr>
+<tr><td>数字字母混</td><td class="mn hl">I≠1，O≠0，S≠5</td><td>编码/邮编中最易混淆</td></tr>
+</table></div>
+<div class="sec"><div class="st">📍 四、地址类词汇（Section 1 核心）</div>
+<div class="ss">道路类型</div><div class="wg">
+<div class="wc" data-speak="Street"><span class="en">Street</span><span class="zh">街道</span><span class="nt2">双e</span></div>
+<div class="wc" data-speak="Avenue"><span class="en">Avenue</span><span class="zh">大道</span><span class="nt2">结尾ue</span></div>
+<div class="wc" data-speak="Road"><span class="en">Road</span><span class="zh">路</span></div>
+<div class="wc" data-speak="Lane"><span class="en">Lane</span><span class="zh">小巷</span></div>
+<div class="wc" data-speak="Drive"><span class="en">Drive</span><span class="zh">车道</span></div>
+<div class="wc" data-speak="Close"><span class="en">Close</span><span class="zh">死胡同</span></div>
+<div class="wc" data-speak="Court"><span class="en">Court</span><span class="zh">庭院路</span></div>
+<div class="wc" data-speak="Square"><span class="en">Square</span><span class="zh">广场</span><span class="nt2">ua</span></div>
+<div class="wc" data-speak="Place"><span class="en">Place</span><span class="zh">广场路</span></div>
+<div class="wc" data-speak="Crescent"><span class="en">Crescent</span><span class="zh">弯月路</span><span class="nt2">勿漏字母</span></div>
+<div class="wc" data-speak="Terrace"><span class="en">Terrace</span><span class="zh">露台路</span></div>
+<div class="wc" data-speak="Grove"><span class="en">Grove</span><span class="zh">小树林路</span></div>
+<div class="wc" data-speak="Gardens"><span class="en">Gardens</span><span class="zh">花园路</span></div>
+<div class="wc" data-speak="Way"><span class="en">Way</span><span class="zh">路</span></div>
+<div class="wc" data-speak="Boulevard"><span class="en">Boulevard</span><span class="zh">林荫大道</span><span class="nt2">法语源</span></div>
+<div class="wc" data-speak="Parade"><span class="en">Parade</span><span class="zh">游行路</span></div>
+</div>
+<div class="ss">住所类型</div><div class="wg">
+<div class="wc" data-speak="Flat"><span class="en">Flat</span><span class="zh">公寓（英）</span></div>
+<div class="wc" data-speak="Apartment"><span class="en">Apartment</span><span class="zh">公寓（美）</span></div>
+<div class="wc" data-speak="Cottage"><span class="en">Cottage</span><span class="zh">小屋</span></div>
+<div class="wc" data-speak="Bungalow"><span class="en">Bungalow</span><span class="zh">平房</span></div>
+<div class="wc" data-speak="Semi-detached"><span class="en">Semi-detached</span><span class="zh">半独立屋</span></div>
+<div class="wc" data-speak="Terraced house"><span class="en">Terraced house</span><span class="zh">连排屋</span></div>
+<div class="wc" data-speak="Detached house"><span class="en">Detached house</span><span class="zh">独立屋</span></div>
+<div class="wc" data-speak="Studio"><span class="en">Studio</span><span class="zh">一居室</span></div>
+</div>
+<div class="ss">英国易错地名</div>
+<table><tr><th>地名</th><th>发音</th><th>注意</th></tr>
+<tr><td class="mn">Edinburgh</td><td>/ˈedɪnbrə/</td><td class="hl">-burgh不是-burg</td></tr>
+<tr><td class="mn">Leicester</td><td>/ˈlestə/</td><td class="hl">读Lester，含-ice-</td></tr>
+<tr><td class="mn">Worcester</td><td>/ˈwʊstə/</td><td class="hl">读Wooster，含-orce-</td></tr>
+<tr><td class="mn">Greenwich</td><td>/ˈɡrenɪtʃ/</td><td class="hl">-w-不发音</td></tr>
+<tr><td class="mn">Gloucester</td><td>/ˈɡlɒstə/</td><td class="hl">读Gloster</td></tr>
+<tr><td class="mn">Salisbury</td><td>/ˈsɔːlzbri/</td><td class="hl">-bury结尾</td></tr>
+<tr><td class="mn">Peterborough</td><td>/ˈpiːtəbrə/</td><td class="hl">-borough结尾</td></tr>
+<tr><td class="mn">Middlesbrough</td><td>/ˈmɪdlzbrə/</td><td class="hl">-brough无e</td></tr>
+<tr><td class="mn">Canterbury</td><td>/ˈkæntəbri/</td><td class="hl">-bury结尾</td></tr>
+<tr><td class="mn">Nottingham</td><td>/ˈnɒtɪŋəm/</td><td class="hl">-gham，g不发音</td></tr>
+<tr><td class="mn">Birmingham</td><td>/ˈbɜːmɪŋəm/</td><td class="hl">-gham，g不发音</td></tr>
+<tr><td class="mn">Worcestershire</td><td>/ˈwʊstəʃə/</td><td class="hl">酱汁名，极难</td></tr>
+</table>
+<div class="al ai">🇬🇧 英国邮编：字母+数字+空格+数字+字母+字母，如 SW1A 2AA。</div>
+</div>
+<div class="sec"><div class="st">👤 五、人名词汇</div>
+<div class="ss">常见英文名（男）</div><div class="wg">
+<div class="wc" data-speak="Adam"><span class="en">Adam</span></div>
+<div class="wc" data-speak="Andrew"><span class="en">Andrew</span></div>
+<div class="wc" data-speak="Benjamin"><span class="en">Benjamin</span></div>
+<div class="wc" data-speak="Brian"><span class="en">Brian</span></div>
+<div class="wc" data-speak="Charles"><span class="en">Charles</span></div>
+<div class="wc" data-speak="Christopher"><span class="en">Christopher</span></div>
+<div class="wc" data-speak="Daniel"><span class="en">Daniel</span></div>
+<div class="wc" data-speak="David"><span class="en">David</span></div>
+<div class="wc" data-speak="Edward"><span class="en">Edward</span></div>
+<div class="wc" data-speak="Frederick"><span class="en">Frederick</span></div>
+<div class="wc" data-speak="George"><span class="en">George</span></div>
+<div class="wc" data-speak="Graham"><span class="en">Graham</span><span class="nt2">注意h</span></div>
+<div class="wc" data-speak="Henry"><span class="en">Henry</span></div>
+<div class="wc" data-speak="Jack"><span class="en">Jack</span></div>
+<div class="wc" data-speak="James"><span class="en">James</span></div>
+<div class="wc" data-speak="Jonathan"><span class="en">Jonathan</span></div>
+<div class="wc" data-speak="Kenneth"><span class="en">Kenneth</span></div>
+<div class="wc" data-speak="Lawrence"><span class="en">Lawrence</span></div>
+<div class="wc" data-speak="Matthew"><span class="en">Matthew</span></div>
+<div class="wc" data-speak="Michael"><span class="en">Michael</span></div>
+<div class="wc" data-speak="Nathan"><span class="en">Nathan</span></div>
+<div class="wc" data-speak="Nicholas"><span class="en">Nicholas</span></div>
+<div class="wc" data-speak="Oliver"><span class="en">Oliver</span></div>
+<div class="wc" data-speak="Patrick"><span class="en">Patrick</span></div>
+<div class="wc" data-speak="Philip"><span class="en">Philip</span><span class="nt2">一个l</span></div>
+<div class="wc" data-speak="Richard"><span class="en">Richard</span></div>
+<div class="wc" data-speak="Robert"><span class="en">Robert</span></div>
+<div class="wc" data-speak="Samuel"><span class="en">Samuel</span></div>
+<div class="wc" data-speak="Simon"><span class="en">Simon</span></div>
+<div class="wc" data-speak="Thomas"><span class="en">Thomas</span></div>
+<div class="wc" data-speak="Timothy"><span class="en">Timothy</span></div>
+<div class="wc" data-speak="William"><span class="en">William</span></div>
+</div>
+<div class="ss">常见英文名（女）</div><div class="wg">
+<div class="wc" data-speak="Alexandra"><span class="en">Alexandra</span></div>
+<div class="wc" data-speak="Alice"><span class="en">Alice</span></div>
+<div class="wc" data-speak="Amanda"><span class="en">Amanda</span></div>
+<div class="wc" data-speak="Barbara"><span class="en">Barbara</span></div>
+<div class="wc" data-speak="Catherine"><span class="en">Catherine</span></div>
+<div class="wc" data-speak="Charlotte"><span class="en">Charlotte</span></div>
+<div class="wc" data-speak="Claire"><span class="en">Claire</span></div>
+<div class="wc" data-speak="Diana"><span class="en">Diana</span></div>
+<div class="wc" data-speak="Dorothy"><span class="en">Dorothy</span></div>
+<div class="wc" data-speak="Eleanor"><span class="en">Eleanor</span></div>
+<div class="wc" data-speak="Elizabeth"><span class="en">Elizabeth</span></div>
+<div class="wc" data-speak="Emma"><span class="en">Emma</span></div>
+<div class="wc" data-speak="Frances"><span class="en">Frances</span></div>
+<div class="wc" data-speak="Georgia"><span class="en">Georgia</span></div>
+<div class="wc" data-speak="Grace"><span class="en">Grace</span></div>
+<div class="wc" data-speak="Hannah"><span class="en">Hannah</span><span class="nt2">双n双h</span></div>
+<div class="wc" data-speak="Helen"><span class="en">Helen</span></div>
+<div class="wc" data-speak="Jennifer"><span class="en">Jennifer</span></div>
+<div class="wc" data-speak="Jessica"><span class="en">Jessica</span></div>
+<div class="wc" data-speak="Katherine"><span class="en">Katherine</span></div>
+<div class="wc" data-speak="Laura"><span class="en">Laura</span></div>
+<div class="wc" data-speak="Margaret"><span class="en">Margaret</span></div>
+<div class="wc" data-speak="Nicole"><span class="en">Nicole</span></div>
+<div class="wc" data-speak="Olivia"><span class="en">Olivia</span></div>
+<div class="wc" data-speak="Patricia"><span class="en">Patricia</span></div>
+<div class="wc" data-speak="Rachel"><span class="en">Rachel</span></div>
+<div class="wc" data-speak="Rebecca"><span class="en">Rebecca</span></div>
+<div class="wc" data-speak="Sarah"><span class="en">Sarah</span></div>
+<div class="wc" data-speak="Stephanie"><span class="en">Stephanie</span></div>
+<div class="wc" data-speak="Susan"><span class="en">Susan</span></div>
+<div class="wc" data-speak="Victoria"><span class="en">Victoria</span></div>
+<div class="wc" data-speak="Zoe"><span class="en">Zoe</span></div>
+</div>
+<div class="ss">常见姓氏（易拼错）</div>
+<table><tr><th>姓氏</th><th>注意点</th></tr>
+<tr><td class="mn">Thompson</td><td>有p，不是Thomson</td></tr>
+<tr><td class="mn">Williams</td><td>双l，有s</td></tr>
+<tr><td class="mn">Stephenson</td><td>ph不是f</td></tr>
+<tr><td class="mn">MacKenzie</td><td>K大写</td></tr>
+<tr><td class="mn">O'Brien</td><td>有撇号，B大写</td></tr>
+<tr><td class="mn">Fitzgerald</td><td>-gerald-</td></tr>
+<tr><td class="mn">Harrison</td><td>双r</td></tr>
+<tr><td class="mn">Mitchell</td><td>-tch-，双l</td></tr>
+<tr><td class="mn">Hughes</td><td>gh不发音</td></tr>
+<tr><td class="mn">Phillips</td><td>双l，ph开头</td></tr>
+<tr><td class="mn">McDonald</td><td>Mc+大写D</td></tr>
+<tr><td class="mn">Baumann</td><td>-mann双n</td></tr>
+</table></div>
+<div class="sec"><div class="st">🏢 六、Section 1–2 生活场景核心词汇</div>
+<div class="ss">预约 / 登记 / 报名类</div><div class="wg wgl">
+<div class="wc" data-speak="appointment"><span class="en">appointment</span><span class="zh">预约</span></div>
+<div class="wc" data-speak="confirmation"><span class="en">confirmation</span><span class="zh">确认</span></div>
+<div class="wc" data-speak="registration"><span class="en">registration</span><span class="zh">注册/登记</span></div>
+<div class="wc" data-speak="reservation"><span class="en">reservation</span><span class="zh">预订</span></div>
+<div class="wc" data-speak="membership"><span class="en">membership</span><span class="zh">会员</span></div>
+<div class="wc" data-speak="subscription"><span class="en">subscription</span><span class="zh">订阅</span></div>
+<div class="wc" data-speak="certificate"><span class="en">certificate</span><span class="zh">证书</span></div>
+<div class="wc" data-speak="qualification"><span class="en">qualification</span><span class="zh">资质</span></div>
+<div class="wc" data-speak="application"><span class="en">application</span><span class="zh">申请</span></div>
+<div class="wc" data-speak="identification"><span class="en">identification</span><span class="zh">身份证明</span></div>
+<div class="wc" data-speak="insurance"><span class="en">insurance</span><span class="zh">保险</span></div>
+<div class="wc" data-speak="reference"><span class="en">reference</span><span class="zh">参考/推荐</span></div>
+</div>
+<div class="ss">设施 / 场所类</div><div class="wg wgl">
+<div class="wc" data-speak="reception"><span class="en">reception</span><span class="zh">前台</span></div>
+<div class="wc" data-speak="gymnasium"><span class="en">gymnasium</span><span class="zh">体育馆</span></div>
+<div class="wc" data-speak="cafeteria"><span class="en">cafeteria</span><span class="zh">自助餐厅</span></div>
+<div class="wc" data-speak="auditorium"><span class="en">auditorium</span><span class="zh">礼堂</span></div>
+<div class="wc" data-speak="laboratory"><span class="en">laboratory</span><span class="zh">实验室</span></div>
+<div class="wc" data-speak="accommodation"><span class="en">accommodation</span><span class="zh">住宿</span><span class="nt2">双c双m</span></div>
+<div class="wc" data-speak="equipment"><span class="en">equipment</span><span class="zh">设备</span></div>
+<div class="wc" data-speak="facility"><span class="en">facility</span><span class="zh">设施</span></div>
+<div class="wc" data-speak="library"><span class="en">library</span><span class="zh">图书馆</span></div>
+<div class="wc" data-speak="car park"><span class="en">car park</span><span class="zh">停车场</span></div>
+<div class="wc" data-speak="swimming pool"><span class="en">swimming pool</span><span class="zh">游泳池</span></div>
+<div class="wc" data-speak="canteen"><span class="en">canteen</span><span class="zh">食堂</span></div>
+<div class="wc" data-speak="workshop"><span class="en">workshop</span><span class="zh">工作坊</span></div>
+<div class="wc" data-speak="conference room"><span class="en">conference room</span><span class="zh">会议室</span></div>
+<div class="wc" data-speak="storage room"><span class="en">storage room</span><span class="zh">储藏室</span></div>
+<div class="wc" data-speak="corridor"><span class="en">corridor</span><span class="zh">走廊</span></div>
+</div>
+<div class="ss">交通 / 出行类</div><div class="wg wgl">
+<div class="wc" data-speak="departure"><span class="en">departure</span><span class="zh">出发</span></div>
+<div class="wc" data-speak="arrival"><span class="en">arrival</span><span class="zh">到达</span></div>
+<div class="wc" data-speak="terminal"><span class="en">terminal</span><span class="zh">航站楼</span></div>
+<div class="wc" data-speak="platform"><span class="en">platform</span><span class="zh">站台</span></div>
+<div class="wc" data-speak="destination"><span class="en">destination</span><span class="zh">目的地</span></div>
+<div class="wc" data-speak="itinerary"><span class="en">itinerary</span><span class="zh">行程</span></div>
+<div class="wc" data-speak="luggage"><span class="en">luggage</span><span class="zh">行李</span></div>
+<div class="wc" data-speak="passport"><span class="en">passport</span><span class="zh">护照</span></div>
+<div class="wc" data-speak="boarding pass"><span class="en">boarding pass</span><span class="zh">登机牌</span></div>
+<div class="wc" data-speak="timetable"><span class="en">timetable</span><span class="zh">时刻表</span></div>
+<div class="wc" data-speak="schedule"><span class="en">schedule</span><span class="zh">时间表</span></div>
+<div class="wc" data-speak="connection"><span class="en">connection</span><span class="zh">转乘</span></div>
+</div>
+<div class="ss">购物 / 消费类</div><div class="wg wgl">
+<div class="wc" data-speak="discount"><span class="en">discount</span><span class="zh">折扣</span></div>
+<div class="wc" data-speak="receipt"><span class="en">receipt</span><span class="zh">收据</span><span class="nt2">p不发音</span></div>
+<div class="wc" data-speak="invoice"><span class="en">invoice</span><span class="zh">发票</span></div>
+<div class="wc" data-speak="refund"><span class="en">refund</span><span class="zh">退款</span></div>
+<div class="wc" data-speak="deposit"><span class="en">deposit</span><span class="zh">押金</span></div>
+<div class="wc" data-speak="catalogue"><span class="en">catalogue</span><span class="zh">目录</span></div>
+<div class="wc" data-speak="guarantee"><span class="en">guarantee</span><span class="zh">保修</span></div>
+<div class="wc" data-speak="delivery"><span class="en">delivery</span><span class="zh">配送</span></div>
+<div class="wc" data-speak="postage"><span class="en">postage</span><span class="zh">邮费</span></div>
+<div class="wc" data-speak="currency"><span class="en">currency</span><span class="zh">货币</span></div>
+</div>
+<div class="ss">医疗 / 健康类</div><div class="wg wgl">
+<div class="wc" data-speak="prescription"><span class="en">prescription</span><span class="zh">处方</span></div>
+<div class="wc" data-speak="symptom"><span class="en">symptom</span><span class="zh">症状</span></div>
+<div class="wc" data-speak="diagnosis"><span class="en">diagnosis</span><span class="zh">诊断</span></div>
+<div class="wc" data-speak="surgery"><span class="en">surgery</span><span class="zh">手术/诊所</span></div>
+<div class="wc" data-speak="physiotherapy"><span class="en">physiotherapy</span><span class="zh">物理治疗</span></div>
+<div class="wc" data-speak="vaccination"><span class="en">vaccination</span><span class="zh">疫苗接种</span></div>
+<div class="wc" data-speak="allergy"><span class="en">allergy</span><span class="zh">过敏</span></div>
+<div class="wc" data-speak="emergency"><span class="en">emergency</span><span class="zh">急诊</span></div>
+<div class="wc" data-speak="ambulance"><span class="en">ambulance</span><span class="zh">救护车</span></div>
+<div class="wc" data-speak="pharmacy"><span class="en">pharmacy</span><span class="zh">药店</span></div>
+<div class="wc" data-speak="consultant"><span class="en">consultant</span><span class="zh">专科医生</span></div>
+<div class="wc" data-speak="insurance"><span class="en">insurance</span><span class="zh">医疗保险</span></div>
+</div>
+</div>
+<div class="sec"><div class="st">🎓 七、Section 3–4 学术场景核心词汇</div>
+<div class="ss">学科名称</div><div class="wg wgl">
+<div class="wc" data-speak="biology"><span class="en">biology</span><span class="zh">生物学</span></div>
+<div class="wc" data-speak="chemistry"><span class="en">chemistry</span><span class="zh">化学</span></div>
+<div class="wc" data-speak="physics"><span class="en">physics</span><span class="zh">物理</span></div>
+<div class="wc" data-speak="geography"><span class="en">geography</span><span class="zh">地理</span></div>
+<div class="wc" data-speak="psychology"><span class="en">psychology</span><span class="zh">心理学</span><span class="nt2">p不发音</span></div>
+<div class="wc" data-speak="sociology"><span class="en">sociology</span><span class="zh">社会学</span></div>
+<div class="wc" data-speak="economics"><span class="en">economics</span><span class="zh">经济学</span></div>
+<div class="wc" data-speak="philosophy"><span class="en">philosophy</span><span class="zh">哲学</span></div>
+<div class="wc" data-speak="archaeology"><span class="en">archaeology</span><span class="zh">考古学</span><span class="nt2">注意ae</span></div>
+<div class="wc" data-speak="anthropology"><span class="en">anthropology</span><span class="zh">人类学</span></div>
+<div class="wc" data-speak="linguistics"><span class="en">linguistics</span><span class="zh">语言学</span></div>
+<div class="wc" data-speak="engineering"><span class="en">engineering</span><span class="zh">工程学</span></div>
+<div class="wc" data-speak="architecture"><span class="en">architecture</span><span class="zh">建筑学</span></div>
+<div class="wc" data-speak="mathematics"><span class="en">mathematics</span><span class="zh">数学</span></div>
+<div class="wc" data-speak="statistics"><span class="en">statistics</span><span class="zh">统计学</span></div>
+<div class="wc" data-speak="literature"><span class="en">literature</span><span class="zh">文学</span></div>
+</div>
+<div class="ss">学术任务 / 论文类</div><div class="wg wgl">
+<div class="wc" data-speak="assignment"><span class="en">assignment</span><span class="zh">作业</span></div>
+<div class="wc" data-speak="dissertation"><span class="en">dissertation</span><span class="zh">毕业论文</span></div>
+<div class="wc" data-speak="thesis"><span class="en">thesis</span><span class="zh">论文</span></div>
+<div class="wc" data-speak="bibliography"><span class="en">bibliography</span><span class="zh">参考书目</span></div>
+<div class="wc" data-speak="hypothesis"><span class="en">hypothesis</span><span class="zh">假设</span></div>
+<div class="wc" data-speak="methodology"><span class="en">methodology</span><span class="zh">研究方法</span></div>
+<div class="wc" data-speak="questionnaire"><span class="en">questionnaire</span><span class="zh">问卷</span><span class="nt2">双n</span></div>
+<div class="wc" data-speak="evaluation"><span class="en">evaluation</span><span class="zh">评估</span></div>
+<div class="wc" data-speak="analysis"><span class="en">analysis</span><span class="zh">分析</span></div>
+<div class="wc" data-speak="conclusion"><span class="en">conclusion</span><span class="zh">结论</span></div>
+<div class="wc" data-speak="abstract"><span class="en">abstract</span><span class="zh">摘要</span></div>
+<div class="wc" data-speak="presentation"><span class="en">presentation</span><span class="zh">报告</span></div>
+<div class="wc" data-speak="seminar"><span class="en">seminar</span><span class="zh">研讨会</span></div>
+<div class="wc" data-speak="tutorial"><span class="en">tutorial</span><span class="zh">辅导课</span></div>
+<div class="wc" data-speak="lecture"><span class="en">lecture</span><span class="zh">讲座</span></div>
+<div class="wc" data-speak="supervisor"><span class="en">supervisor</span><span class="zh">导师</span></div>
+</div>
+<div class="ss">研究 / 数据类</div><div class="wg wgl">
+<div class="wc" data-speak="experiment"><span class="en">experiment</span><span class="zh">实验</span></div>
+<div class="wc" data-speak="observation"><span class="en">observation</span><span class="zh">观察</span></div>
+<div class="wc" data-speak="evidence"><span class="en">evidence</span><span class="zh">证据</span></div>
+<div class="wc" data-speak="phenomenon"><span class="en">phenomenon</span><span class="zh">现象</span></div>
+<div class="wc" data-speak="frequency"><span class="en">frequency</span><span class="zh">频率</span></div>
+<div class="wc" data-speak="percentage"><span class="en">percentage</span><span class="zh">百分比</span></div>
+<div class="wc" data-speak="proportion"><span class="en">proportion</span><span class="zh">比例</span></div>
+<div class="wc" data-speak="significant"><span class="en">significant</span><span class="zh">显著的</span></div>
+<div class="wc" data-speak="approximately"><span class="en">approximately</span><span class="zh">大约</span></div>
+<div class="wc" data-speak="consequently"><span class="en">consequently</span><span class="zh">因此</span></div>
+<div class="wc" data-speak="furthermore"><span class="en">furthermore</span><span class="zh">此外</span></div>
+<div class="wc" data-speak="specifically"><span class="en">specifically</span><span class="zh">具体地</span></div>
+</div>
+<div class="ss">Section 4 高频学术词（AWL节选）</div><div class="wg wgl">
+<div class="wc" data-speak="environment"><span class="en">environment</span><span class="zh">环境</span></div>
+<div class="wc" data-speak="development"><span class="en">development</span><span class="zh">发展</span></div>
+<div class="wc" data-speak="government"><span class="en">government</span><span class="zh">政府</span></div>
+<div class="wc" data-speak="community"><span class="en">community</span><span class="zh">社区</span></div>
+<div class="wc" data-speak="technology"><span class="en">technology</span><span class="zh">技术</span></div>
+<div class="wc" data-speak="infrastructure"><span class="en">infrastructure</span><span class="zh">基础设施</span></div>
+<div class="wc" data-speak="sustainability"><span class="en">sustainability</span><span class="zh">可持续性</span></div>
+<div class="wc" data-speak="conservation"><span class="en">conservation</span><span class="zh">保护</span></div>
+<div class="wc" data-speak="manufacture"><span class="en">manufacture</span><span class="zh">制造</span></div>
+<div class="wc" data-speak="distribution"><span class="en">distribution</span><span class="zh">分布</span></div>
+<div class="wc" data-speak="immigration"><span class="en">immigration</span><span class="zh">移民</span></div>
+<div class="wc" data-speak="population"><span class="en">population</span><span class="zh">人口</span></div>
+<div class="wc" data-speak="agriculture"><span class="en">agriculture</span><span class="zh">农业</span></div>
+<div class="wc" data-speak="temperature"><span class="en">temperature</span><span class="zh">温度</span></div>
+<div class="wc" data-speak="hemisphere"><span class="en">hemisphere</span><span class="zh">半球</span></div>
+<div class="wc" data-speak="catastrophe"><span class="en">catastrophe</span><span class="zh">灾难</span></div>
+</div>
+</div>
+<div class="sec"><div class="st">🗺️ 八、地图 / 方位词</div>
+<div class="ss">基本方位</div><div class="wg">
+<div class="wc" data-speak="north"><span class="en">north</span><span class="zh">北</span></div>
+<div class="wc" data-speak="south"><span class="en">south</span><span class="zh">南</span></div>
+<div class="wc" data-speak="east"><span class="en">east</span><span class="zh">东</span></div>
+<div class="wc" data-speak="west"><span class="en">west</span><span class="zh">西</span></div>
+<div class="wc" data-speak="northeast"><span class="en">northeast</span><span class="zh">东北</span></div>
+<div class="wc" data-speak="northwest"><span class="en">northwest</span><span class="zh">西北</span></div>
+<div class="wc" data-speak="southeast"><span class="en">southeast</span><span class="zh">东南</span></div>
+<div class="wc" data-speak="southwest"><span class="en">southwest</span><span class="zh">西南</span></div>
+<div class="wc" data-speak="central"><span class="en">central</span><span class="zh">中央</span></div>
+<div class="wc" data-speak="opposite"><span class="en">opposite</span><span class="zh">对面</span></div>
+<div class="wc" data-speak="adjacent"><span class="en">adjacent</span><span class="zh">相邻</span></div>
+<div class="wc" data-speak="diagonal"><span class="en">diagonal</span><span class="zh">对角线</span></div>
+</div>
+<div class="ss">位置关系</div><div class="wg">
+<div class="wc" data-speak="entrance"><span class="en">entrance</span><span class="zh">入口</span></div>
+<div class="wc" data-speak="exit"><span class="en">exit</span><span class="zh">出口</span></div>
+<div class="wc" data-speak="boundary"><span class="en">boundary</span><span class="zh">边界</span></div>
+<div class="wc" data-speak="intersection"><span class="en">intersection</span><span class="zh">交叉口</span></div>
+<div class="wc" data-speak="junction"><span class="en">junction</span><span class="zh">交汇点</span></div>
+<div class="wc" data-speak="roundabout"><span class="en">roundabout</span><span class="zh">环形路口</span></div>
+<div class="wc" data-speak="bridge"><span class="en">bridge</span><span class="zh">桥</span></div>
+<div class="wc" data-speak="tunnel"><span class="en">tunnel</span><span class="zh">隧道</span></div>
+<div class="wc" data-speak="pedestrian"><span class="en">pedestrian</span><span class="zh">行人</span></div>
+<div class="wc" data-speak="footpath"><span class="en">footpath</span><span class="zh">人行小道</span></div>
+<div class="wc" data-speak="signpost"><span class="en">signpost</span><span class="zh">路标</span></div>
+<div class="wc" data-speak="crossroads"><span class="en">crossroads</span><span class="zh">十字路口</span></div>
+</div></div>
+<div class="sec"><div class="st">🎨 九、颜色 / 材质 / 形状</div>
+<div class="ss">颜色</div><div class="wg">
+<div class="wc" data-speak="red"><span class="en">red</span><span class="zh">红</span></div>
+<div class="wc" data-speak="blue"><span class="en">blue</span><span class="zh">蓝</span></div>
+<div class="wc" data-speak="green"><span class="en">green</span><span class="zh">绿</span></div>
+<div class="wc" data-speak="yellow"><span class="en">yellow</span><span class="zh">黄</span></div>
+<div class="wc" data-speak="orange"><span class="en">orange</span><span class="zh">橙</span></div>
+<div class="wc" data-speak="purple"><span class="en">purple</span><span class="zh">紫</span></div>
+<div class="wc" data-speak="white"><span class="en">white</span><span class="zh">白</span></div>
+<div class="wc" data-speak="black"><span class="en">black</span><span class="zh">黑</span></div>
+<div class="wc" data-speak="grey"><span class="en">grey</span><span class="zh">灰（英式）</span></div>
+<div class="wc" data-speak="brown"><span class="en">brown</span><span class="zh">棕</span></div>
+<div class="wc" data-speak="beige"><span class="en">beige</span><span class="zh">米色</span></div>
+<div class="wc" data-speak="turquoise"><span class="en">turquoise</span><span class="zh">青绿</span></div>
+</div>
+<div class="ss">材质 / 形状</div><div class="wg">
+<div class="wc" data-speak="wooden"><span class="en">wooden</span><span class="zh">木制</span></div>
+<div class="wc" data-speak="metal"><span class="en">metal</span><span class="zh">金属</span></div>
+<div class="wc" data-speak="plastic"><span class="en">plastic</span><span class="zh">塑料</span></div>
+<div class="wc" data-speak="concrete"><span class="en">concrete</span><span class="zh">混凝土</span></div>
+<div class="wc" data-speak="rectangular"><span class="en">rectangular</span><span class="zh">矩形</span></div>
+<div class="wc" data-speak="circular"><span class="en">circular</span><span class="zh">圆形</span></div>
+<div class="wc" data-speak="triangular"><span class="en">triangular</span><span class="zh">三角形</span></div>
+<div class="wc" data-speak="oval"><span class="en">oval</span><span class="zh">椭圆形</span></div>
+</div></div>
+<div class="sec"><div class="st">⚡ 十、高频易混淆拼写对</div>
+<div class="al aw">⚠️ 以下单词极易听混或写错，是失分重灾区。</div>
+<table><tr><th>单词A</th><th>单词B</th><th>区别要点</th></tr>
+<tr><td class="mn hl">desert</td><td class="mn">dessert</td><td>沙漠 vs 甜点（dessert双s）</td></tr>
+<tr><td class="mn hl">affect</td><td class="mn">effect</td><td>动词影响 vs 名词效果</td></tr>
+<tr><td class="mn hl">complement</td><td class="mn">compliment</td><td>补充 vs 称赞</td></tr>
+<tr><td class="mn hl">principal</td><td class="mn">principle</td><td>主要的/校长 vs 原则</td></tr>
+<tr><td class="mn hl">stationary</td><td class="mn">stationery</td><td>静止的 vs 文具（e结尾）</td></tr>
+<tr><td class="mn hl">practice</td><td class="mn">practise</td><td>英式：名词 vs 动词</td></tr>
+<tr><td class="mn hl">licence</td><td class="mn">license</td><td>英式：名词 vs 动词</td></tr>
+<tr><td class="mn hl">forty</td><td class="mn">fourteen</td><td>40（无u）vs 14（有u）</td></tr>
+<tr><td class="mn hl">thirteen</td><td class="mn">thirty</td><td>13（重读末）vs 30（重读首）</td></tr>
+<tr><td class="mn hl">whether</td><td class="mn">weather</td><td>是否 vs 天气</td></tr>
+<tr><td class="mn hl">accept</td><td class="mn">except</td><td>接受 vs 除了</td></tr>
+<tr><td class="mn hl">advice</td><td class="mn">advise</td><td>英式：名词 vs 动词</td></tr>
+<tr><td class="mn hl">loose</td><td class="mn">lose</td><td>松散（双o）vs 失去（单o）</td></tr>
+<tr><td class="mn hl">passed</td><td class="mn">past</td><td>通过（过去式）vs 过去（名词）</td></tr>
+<tr><td class="mn hl">there</td><td class="mn">their / they're</td><td>地点 vs 他们的 vs 他们是</td></tr>
+<tr><td class="mn hl">its</td><td class="mn">it's</td><td>它的 vs 它是（有/无撇号）</td></tr>
+</table></div>
+<div class="sec"><div class="st">📖 十一、字母组合发音规律</div>
+<table><tr><th>字母组合</th><th>发音</th><th>示例单词</th></tr>
+<tr><td class="mn">-tion</td><td>/ʃən/</td><td>nation, station, registration</td></tr>
+<tr><td class="mn">-sion</td><td>/ʒən/ 或 /ʃən/</td><td>vision, mission, extension</td></tr>
+<tr><td class="mn">-ight</td><td>/aɪt/</td><td>night, right, flight, bright</td></tr>
+<tr><td class="mn">-igh</td><td>/aɪ/</td><td>high, sigh, thigh</td></tr>
+<tr><td class="mn">-ph</td><td>/f/</td><td>phone, photo, graph, pharmacy</td></tr>
+<tr><td class="mn">-gh（末尾）</td><td>不发音 或 /f/</td><td>though(不发音) / enough(/f/)</td></tr>
+<tr><td class="mn">-kn</td><td>k不发音</td><td>know, knee, knife, knock</td></tr>
+<tr><td class="mn">-wr</td><td>w不发音</td><td>write, wrong, wrist, wrap</td></tr>
+<tr><td class="mn">-mb（末尾）</td><td>b不发音</td><td>climb, thumb, comb, lamb</td></tr>
+<tr><td class="mn">-ei-</td><td>/iː/ 或 /eɪ/</td><td>receive(/iː/) eight(/eɪ/)</td></tr>
+<tr><td class="mn">-ck</td><td>/k/</td><td>check, block, track, clock</td></tr>
+<tr><td class="mn">-tch</td><td>/tʃ/</td><td>watch, match, catch, switch</td></tr>
+<tr><td class="mn">-dge</td><td>/dʒ/</td><td>bridge, judge, knowledge</td></tr>
+<tr><td class="mn">-ough</td><td>⚠️多种发音！</td><td>though/θəʊ/ through/θruː/ tough/tʌf/ cough/kɒf/ bought/bɔːt/</td></tr>
+</table>
+<div class="al atp">💡 <strong>-ough</strong> 是最难规律，建议逐词记忆，不要靠推断。</div>
+</div>
+</div>
+
+<div id="tab-qz" class="tc">
+<div class="qi2">📝 <strong>使用说明</strong>：在空白处填写答案，完成后点击「显示答案」核对。建议严格计时，模拟真实考场。</div>
+
+<div class="qs"><div class="qst">Part A · 数字拼写（共15题）</div><div class="qb">
+<div class="qi"><div class="qn">1</div><div class="qt">数字 <strong>8</strong> 的英文：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">2</div><div class="qt">数字 <strong>40</strong> 的英文：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">3</div><div class="qt">数字 <strong>15</strong> 的英文：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">4</div><div class="qt">数字 <strong>50</strong> 的英文：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">5</div><div class="qt"><strong>第8</strong>（序数词）：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">6</div><div class="qt"><strong>第5</strong>（序数词）：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">7</div><div class="qt"><strong>第9</strong>（序数词）：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">8</div><div class="qt"><strong>第12</strong>（序数词）：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">9</div><div class="qt"><strong>第20</strong>（序数词）：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">10</div><div class="qt">听到 <strong>"the twenty-first of September"</strong>，写出日期：<span class="bk bkl"></span></div></div>
+<div class="qi"><div class="qn">11</div><div class="qt">听到 <strong>"forty-five pounds fifty"</strong>，写出金额：<span class="bk bks"></span></div></div>
+<div class="qi"><div class="qn">12</div><div class="qt">听到 <strong>"double oh seven, treble nine, one eight"</strong>，写出号码：<span class="bk bkl"></span></div></div>
+<div class="qi"><div class="qn">13</div><div class="qt">听到 <strong>"quarter past three in the afternoon"</strong>，写出时间：<span class="bk bks"></span></div></div>
+<div class="qi"><div class="qn">14</div><div class="qt">听到 <strong>"nineteen ninety-eight"</strong>，写出年份：<span class="bk bks"></span></div></div>
+<div class="qi"><div class="qn">15</div><div class="qt">听到 <strong>"eighteen dollars and ninety-nine cents"</strong>，写出价格：<span class="bk bks"></span></div></div>
+<button class="ba" onclick="toggleSec('ans-A')">✅ 显示 Part A 答案</button>
+<div id="ans-A" class="ans"><div class="ant">✅ Part A 参考答案</div><div class="anb">
+<div class="ai2"><span class="an">1.</span><span class="av">eight</span><span class="ano">注意gh</span></div>
+<div class="ai2"><span class="an">2.</span><span class="av">forty</span><span class="ano">⚠️ 没有u！</span></div>
+<div class="ai2"><span class="an">3.</span><span class="av">fifteen</span><span class="ano">fif-开头</span></div>
+<div class="ai2"><span class="an">4.</span><span class="av">fifty</span><span class="ano">注意区分fifteen/fifty</span></div>
+<div class="ai2"><span class="an">5.</span><span class="av">eighth</span><span class="ano">只有一个t</span></div>
+<div class="ai2"><span class="an">6.</span><span class="av">fifth</span><span class="ano">v→f，去e</span></div>
+<div class="ai2"><span class="an">7.</span><span class="av">ninth</span><span class="ano">去掉e</span></div>
+<div class="ai2"><span class="an">8.</span><span class="av">twelfth</span><span class="ano">v→f，去e</span></div>
+<div class="ai2"><span class="an">9.</span><span class="av">twentieth</span><span class="ano">y→ieth</span></div>
+<div class="ai2"><span class="an">10.</span><span class="av">21st September</span></div>
+<div class="ai2"><span class="an">11.</span><span class="av">£45.50</span><span class="ano">forty无u</span></div>
+<div class="ai2"><span class="an">12.</span><span class="av">007 999 18</span><span class="ano">double=两个，treble=三个</span></div>
+<div class="ai2"><span class="an">13.</span><span class="av">3:15 pm</span></div>
+<div class="ai2"><span class="an">14.</span><span class="av">1998</span></div>
+<div class="ai2"><span class="an">15.</span><span class="av">$18.99</span></div>
+</div></div></div></div>
+
+<div class="qs"><div class="qst">Part B · 月份与星期默写（共12题）</div><div class="qb">
+<div class="qi"><div class="qn">1</div><div class="qt">一月：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">2</div><div class="qt">二月（注意r）：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">3</div><div class="qt">九月（注意t）：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">4</div><div class="qt">十二月：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">5</div><div class="qt">周三（发音无n，拼写有n）：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">6</div><div class="qt">周四（注意h）：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">7</div><div class="qt">哪个正确？A. Febuary  B. February  C. Feburary：<span class="bk bks"></span></div></div>
+<div class="qi"><div class="qn">8</div><div class="qt">哪个正确？A. Wendsday  B. Wensday  C. Wednesday：<span class="bk bks"></span></div></div>
+<div class="qi"><div class="qn">9</div><div class="qt">哪个正确？A. Sepember  B. September  C. Setpember：<span class="bk bks"></span></div></div>
+<div class="qi"><div class="qn">10</div><div class="qt">英文写出：2026年4月9日星期四：<span class="bk bkl"></span></div></div>
+<div class="qi"><div class="qn">11</div><div class="qt">英文写出：1998年8月18日：<span class="bk bkl"></span></div></div>
+<div class="qi"><div class="qn">12</div><div class="qt">听到"the third of February, twenty twenty-six"，写出日期：<span class="bk bkl"></span></div></div>
+<button class="ba" onclick="toggleSec('ans-B')">✅ 显示 Part B 答案</button>
+<div id="ans-B" class="ans"><div class="ant">✅ Part B 参考答案</div><div class="anb">
+<div class="ai2"><span class="an">1.</span><span class="av">January</span></div>
+<div class="ai2"><span class="an">2.</span><span class="av">February</span><span class="ano">Feb-r-uary</span></div>
+<div class="ai2"><span class="an">3.</span><span class="av">September</span><span class="ano">Sep-t-ember</span></div>
+<div class="ai2"><span class="an">4.</span><span class="av">December</span></div>
+<div class="ai2"><span class="an">5.</span><span class="av">Wednesday</span><span class="ano">Wed-n-es-day</span></div>
+<div class="ai2"><span class="an">6.</span><span class="av">Thursday</span><span class="ano">注意th</span></div>
+<div class="ai2"><span class="an">7.</span><span class="av">B. February</span></div>
+<div class="ai2"><span class="an">8.</span><span class="av">C. Wednesday</span></div>
+<div class="ai2"><span class="an">9.</span><span class="av">B. September</span></div>
+<div class="ai2"><span class="an">10.</span><span class="av">Thursday, 9th April 2026</span></div>
+<div class="ai2"><span class="an">11.</span><span class="av">18th August 1998</span></div>
+<div class="ai2"><span class="an">12.</span><span class="av">3rd February 2026</span></div>
+</div></div></div></div>
+
+<div class="qs"><div class="qst">Part C · 字母拼读还原（共10题）</div><div class="qb">
+<div class="qi"><div class="qn">1</div><div class="qt">拼读 <strong>T-H-O-M-P-S-O-N</strong>：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">2</div><div class="qt">拼读 <strong>S-T-E-P-H-A-N-I-E</strong>：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">3</div><div class="qt">拼读 <strong>M-A-C-K-E-N-Z-I-E</strong>：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">4</div><div class="qt">拼读 <strong>F-I-T-Z-G-E-R-A-L-D</strong>：<span class="bk bkl"></span></div></div>
+<div class="qi"><div class="qn">5</div><div class="qt">拼读 <strong>A-C-C-O-M-M-O-D-A-T-I-O-N</strong>：<span class="bk bkl"></span></div></div>
+<div class="qi"><div class="qn">6</div><div class="qt">拼读 <strong>Q-U-E-S-T-I-O-N-N-A-I-R-E</strong>：<span class="bk bkl"></span></div></div>
+<div class="qi"><div class="qn">7</div><div class="qt">拼读 <strong>C-R-E-S-C-E-N-T</strong>，这是一种道路类型：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">8</div><div class="qt">拼读 <strong>L-A-B-O-R-A-T-O-R-Y</strong>：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">9</div><div class="qt">拼读 <strong>H-U-G-H-E-S</strong>（姓氏）：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">10</div><div class="qt">拼读 <strong>E-D-I-N-B-U-R-G-H</strong>（苏格兰城市）：<span class="bk"></span></div></div>
+<button class="ba" onclick="toggleSec('ans-C')">✅ 显示 Part C 答案</button>
+<div id="ans-C" class="ans"><div class="ant">✅ Part C 参考答案</div><div class="anb">
+<div class="ai2"><span class="an">1.</span><span class="av">Thompson</span><span class="ano">注意有p</span></div>
+<div class="ai2"><span class="an">2.</span><span class="av">Stephanie</span><span class="ano">ph不是f</span></div>
+<div class="ai2"><span class="an">3.</span><span class="av">MacKenzie</span><span class="ano">K大写</span></div>
+<div class="ai2"><span class="an">4.</span><span class="av">Fitzgerald</span></div>
+<div class="ai2"><span class="an">5.</span><span class="av">accommodation</span><span class="ano">双c双m</span></div>
+<div class="ai2"><span class="an">6.</span><span class="av">questionnaire</span><span class="ano">双n</span></div>
+<div class="ai2"><span class="an">7.</span><span class="av">Crescent</span></div>
+<div class="ai2"><span class="an">8.</span><span class="av">laboratory</span></div>
+<div class="ai2"><span class="an">9.</span><span class="av">Hughes</span><span class="ano">gh不发音</span></div>
+<div class="ai2"><span class="an">10.</span><span class="av">Edinburgh</span><span class="ano">-burgh结尾</span></div>
+</div></div></div></div>
+
+<div class="qs"><div class="qst">Part D · 综合表格填写（模拟 Section 1）</div><div class="qb">
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:16px">
+<p style="font-size:13px;font-weight:600;margin-bottom:12px;color:#1e293b">📋 Community Sports Centre — Booking Form</p>
+<table style="width:100%">
+<tr><td style="width:35%;padding:8px;color:#6b7280;font-size:13px">Customer surname:</td><td style="padding:8px"><span class="bk bkl"></span> <span style="font-size:12px;color:#9ca3af">（听到 "S-T-E-V-E-N-S-O-N"）</span></td></tr>
+<tr><td style="padding:8px;color:#6b7280;font-size:13px">First name:</td><td style="padding:8px"><span class="bk"></span> <span style="font-size:12px;color:#9ca3af">（听到 "M-A-T-T-H-E-W"）</span></td></tr>
+<tr><td style="padding:8px;color:#6b7280;font-size:13px">Date of birth:</td><td style="padding:8px"><span class="bk bkl"></span> <span style="font-size:12px;color:#9ca3af">（听到 "the eighth of February, nineteen ninety-five"）</span></td></tr>
+<tr><td style="padding:8px;color:#6b7280;font-size:13px">Phone number:</td><td style="padding:8px"><span class="bk bkl"></span> <span style="font-size:12px;color:#9ca3af">（听到 "oh-seven-nine-double-three, four-five-six-eight"）</span></td></tr>
+<tr><td style="padding:8px;color:#6b7280;font-size:13px">Address:</td><td style="padding:8px"><span class="bk bkl"></span> <span style="font-size:12px;color:#9ca3af">（听到 "forty-two, North Church Street"）</span></td></tr>
+<tr><td style="padding:8px;color:#6b7280;font-size:13px">Booking date:</td><td style="padding:8px"><span class="bk bkl"></span> <span style="font-size:12px;color:#9ca3af">（听到 "Wednesday, the thirteenth of March"）</span></td></tr>
+<tr><td style="padding:8px;color:#6b7280;font-size:13px">Activity:</td><td style="padding:8px"><span class="bk bkl"></span> <span style="font-size:12px;color:#9ca3af">（听到 "swimming pool, from nine a.m."）</span></td></tr>
+<tr><td style="padding:8px;color:#6b7280;font-size:13px">Fee paid:</td><td style="padding:8px"><span class="bk"></span> <span style="font-size:12px;color:#9ca3af">（听到 "fifteen pounds fifty"）</span></td></tr>
+</table></div>
+<button class="ba" onclick="toggleSec('ans-D')">✅ 显示 Part D 答案</button>
+<div id="ans-D" class="ans"><div class="ant">✅ Part D 参考答案</div><div class="anb">
+<div class="ai2"><span class="an">姓</span><span class="av">Stevenson</span><span class="ano">注意-son结尾</span></div>
+<div class="ai2"><span class="an">名</span><span class="av">Matthew</span><span class="ano">双t，-ew结尾</span></div>
+<div class="ai2"><span class="an">生日</span><span class="av">8th February 1995</span><span class="ano">February注意r</span></div>
+<div class="ai2"><span class="an">电话</span><span class="av">07933 4568</span><span class="ano">double-three=33</span></div>
+<div class="ai2"><span class="an">地址</span><span class="av">42 North Church Street</span><span class="ano">forty-two→42</span></div>
+<div class="ai2"><span class="an">日期</span><span class="av">Wednesday, 13th March</span><span class="ano">Wednesday注意n</span></div>
+<div class="ai2"><span class="an">活动</span><span class="av">swimming pool, from 9 a.m.</span></div>
+<div class="ai2"><span class="an">费用</span><span class="av">£15.50</span></div>
+</div></div></div></div>
+
+<div class="qs"><div class="qst">Part E · 拼写辨析（共12题）</div><div class="qb">
+<div class="qi"><div class="qn">1</div><div class="qt">"The hot dry land with no water" → <span class="bk"></span></div></div>
+<div class="qi"><div class="qn">2</div><div class="qt">"The sweet food eaten after dinner" → <span class="bk"></span></div></div>
+<div class="qi"><div class="qn">3</div><div class="qt">哪个正确？A. accomodation  B. accommodation  C. accommodaton：<span class="bk bks"></span></div></div>
+<div class="qi"><div class="qn">4</div><div class="qt">哪个正确？A. Febuary  B. Febauray  C. February：<span class="bk bks"></span></div></div>
+<div class="qi"><div class="qn">5</div><div class="qt">哪个正确？A. questionaire  B. questionnaire  C. questonaire：<span class="bk bks"></span></div></div>
+<div class="qi"><div class="qn">6</div><div class="qt">单词"处方"：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">7</div><div class="qt">单词"毕业论文"：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">8</div><div class="qt">单词"可持续性"：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">9</div><div class="qt">单词"考古学"：<span class="bk"></span></div></div>
+<div class="qi"><div class="qn">10</div><div class="qt">"The place where planes arrive and depart" → <span class="bk"></span></div></div>
+<div class="qi"><div class="qn">11</div><div class="qt">"A detailed plan for a journey" → <span class="bk"></span></div></div>
+<div class="qi"><div class="qn">12</div><div class="qt">哪个正确？A. fourty  B. forty  C. fortey：<span class="bk bks"></span></div></div>
+<button class="ba" onclick="toggleSec('ans-E')">✅ 显示 Part E 答案</button>
+<div id="ans-E" class="ans"><div class="ant">✅ Part E 参考答案</div><div class="anb">
+<div class="ai2"><span class="an">1.</span><span class="av">desert</span><span class="ano">一个s</span></div>
+<div class="ai2"><span class="an">2.</span><span class="av">dessert</span><span class="ano">两个s</span></div>
+<div class="ai2"><span class="an">3.</span><span class="av">B. accommodation</span><span class="ano">双c双m</span></div>
+<div class="ai2"><span class="an">4.</span><span class="av">C. February</span><span class="ano">有r</span></div>
+<div class="ai2"><span class="an">5.</span><span class="av">B. questionnaire</span><span class="ano">双n</span></div>
+<div class="ai2"><span class="an">6.</span><span class="av">prescription</span></div>
+<div class="ai2"><span class="an">7.</span><span class="av">dissertation</span></div>
+<div class="ai2"><span class="an">8.</span><span class="av">sustainability</span></div>
+<div class="ai2"><span class="an">9.</span><span class="av">archaeology</span><span class="ano">注意ae</span></div>
+<div class="ai2"><span class="an">10.</span><span class="av">terminal</span></div>
+<div class="ai2"><span class="an">11.</span><span class="av">itinerary</span></div>
+<div class="ai2"><span class="an">12.</span><span class="av">B. forty</span><span class="ano">没有u！</span></div>
+</div></div></div></div>
+
+</div>
+
+</div>
+
+<script>
+let acc = 'en-GB';
+function setAcc(lang, btn) {
+  acc = lang;
+  document.querySelectorAll('.ab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  showToast(lang === 'en-GB' ? '🇬🇧 已切换为英式发音' : '🇺🇸 已切换为美式发音');
+}
+function speak(text, el) {
+  if (!window.speechSynthesis) { showToast('⚠️ 浏览器不支持语音'); return; }
+  window.speechSynthesis.cancel();
+  document.querySelectorAll('.sp').forEach(e => e.classList.remove('sp'));
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = acc; u.rate = 0.88; u.pitch = 1;
+  const vs = window.speechSynthesis.getVoices();
+  const v = vs.find(v => v.lang === acc)
+           || vs.find(v => v.lang.startsWith('en-GB') && acc==='en-GB')
+           || vs.find(v => v.lang.startsWith('en-US') && acc==='en-US')
+           || vs.find(v => v.lang.startsWith('en'));
+  if (v) u.voice = v;
+  if (el) { el.classList.add('sp'); u.onend = u.onerror = () => el.classList.remove('sp'); }
+  window.speechSynthesis.speak(u);
+}
+let toastT;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800);
+}
+function bindCards() {
+  document.querySelectorAll('[data-speak]').forEach(card => {
+    card.addEventListener('click', function(e) {
+      e.stopPropagation();
+      speak(this.getAttribute('data-speak'), this);
+      showToast('🔊 ' + this.getAttribute('data-speak'));
+    });
+  });
+  document.querySelectorAll('.av').forEach(el => {
+    el.classList.add('spk'); el.title = '点击朗读';
+    el.addEventListener('click', function(e) {
+      e.stopPropagation();
+      speak(this.textContent.trim(), this);
+      showToast('🔊 ' + this.textContent.trim());
+    });
+  });
+}
+if (window.speechSynthesis) {
+  if (window.speechSynthesis.getVoices().length > 0) bindCards();
+  else { window.speechSynthesis.onvoiceschanged = bindCards; setTimeout(bindCards, 500); }
+} else bindCards();
+function switchTab(id, btn) {
+  document.querySelectorAll('.tc').forEach(e => e.classList.remove('active'));
+  document.querySelectorAll('.nt button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleSec(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('visible');
+  const btn = el.previousElementSibling;
+  if (el.classList.contains('visible')) {
+    btn.textContent = '🙈 隐藏答案'; btn.style.background = '#d97706';
+    el.querySelectorAll('.av:not(.spk)').forEach(ev => {
+      ev.classList.add('spk'); ev.title = '点击朗读';
+      ev.addEventListener('click', function(e) {
+        e.stopPropagation(); speak(this.textContent.trim(), this); showToast('🔊 ' + this.textContent.trim());
+      });
+    });
+  } else { btn.textContent = '✅ 显示答案'; btn.style.background = '#057a55'; }
+}
+function toggleAll() {
+  document.querySelectorAll('.ans').forEach(el => el.classList.toggle('visible'));
+  document.querySelectorAll('.ba').forEach(btn => {
+    const anyVis = document.querySelector('.ans.visible');
+    btn.textContent = anyVis ? '🙈 隐藏答案' : '✅ 显示答案';
+    btn.style.background = anyVis ? '#d97706' : '#057a55';
+  });
+}
+</script>
+
+</body>
+</html>
