@@ -55,6 +55,10 @@ tr:nth-child(even) td{background:var(--g50)}
 .ai{background:#eff6ff;border-left:4px solid var(--p);color:#1e40af}
 .spk{cursor:pointer;border-radius:4px;padding:1px 4px;transition:background .12s}
 .spk:hover{background:var(--pl)}.spk.sp{background:#ecfdf5;color:#065f46;font-weight:700}
+/* 表格内可朗读的英文词 */
+.tw{cursor:pointer;border-bottom:1px dashed var(--p);border-radius:2px;padding:0 1px;transition:background .12s,color .12s}
+.tw:hover{background:var(--pl);color:var(--p)}
+.tw.sp{background:#ecfdf5;color:#065f46;font-weight:700;border-bottom-color:#10b981}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:8px 18px;border-radius:20px;font-size:13px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:9999;white-space:nowrap}
 #toast.show{opacity:1}
 .qi2{background:var(--pl);border-radius:var(--r);padding:14px 18px;margin-bottom:24px;font-size:13px;color:var(--p);border:1px solid #c7d7fa}
@@ -825,7 +829,7 @@ function setAcc(lang, btn) {
 function speakWord(text, el, onEnd) {
   if (!window.speechSynthesis) { onEnd && onEnd(); return; }
   window.speechSynthesis.cancel();
-  // 清除所有高亮
+  // 清除所有高亮（词卡 + 表格词）
   document.querySelectorAll('.sp').forEach(e => e.classList.remove('sp'));
   const u = new SpeechSynthesisUtterance(text);
   u.lang = acc; u.rate = 0.88; u.pitch = 1;
@@ -850,15 +854,22 @@ function showToast(msg) {
 }
 
 function bindCards() {
+  // 1. 词卡（.wc、.lc）：点击整张卡发音
   document.querySelectorAll('[data-speak]').forEach(card => {
+    if (card.dataset.bound) return;
+    card.dataset.bound = '1';
     card.addEventListener('click', function(e) {
-      if (playerState === 'playing') return; // 播放中不响应单击
+      if (playerState === 'playing') return;
       e.stopPropagation();
       speakWord(this.getAttribute('data-speak'), this);
       showToast('🔊 ' + this.getAttribute('data-speak'));
     });
   });
+
+  // 2. 答案区 .av 可点击
   document.querySelectorAll('.av').forEach(el => {
+    if (el.dataset.bound) return;
+    el.dataset.bound = '1';
     el.classList.add('spk'); el.title = '点击朗读';
     el.addEventListener('click', function(e) {
       e.stopPropagation();
@@ -866,8 +877,50 @@ function bindCards() {
       showToast('🔊 ' + this.textContent.trim());
     });
   });
-  // 统计词卡总数
-  const total = document.querySelectorAll('[data-speak]').length;
+
+  // 3. 表格中的英文内容：自动识别并包裹 <span class="tw">
+  //    规则：td/th 里含有英文字母（且不是中文说明列）的文本节点
+  const EN_RE = /[a-zA-Z]/;
+  // 跳过纯说明性文字列（通常第2、3列是中文解释）
+  // 策略：找 td 里主体文字，如果含英文就包裹
+  document.querySelectorAll('table td, table th').forEach(cell => {
+    if (cell.dataset.twBound) return;
+    cell.dataset.twBound = '1';
+    // 提取纯文本
+    const raw = cell.textContent.trim();
+    // 跳过：纯中文 / 纯数字 / 太长（>60字符，是解释列）/ 已有子元素 .tw
+    if (!EN_RE.test(raw)) return;
+    if (raw.length > 60) return;
+    if (cell.querySelector('.tw')) return;
+
+    // 找到第一段英文词组（连续英文+空格+标点）
+    // 用 innerHTML 替换：把英文部分包裹成可点击的 span
+    const newHTML = cell.innerHTML.replace(
+      /([A-Za-z][A-Za-z0-9\s'''\-\/\.]*[A-Za-z0-9]|[A-Za-z])/g,
+      (match) => {
+        const word = match.trim();
+        if (!word || word.length < 2) return match;
+        return `<span class="tw spk" data-tw="${word}" title="点击朗读">${match}</span>`;
+      }
+    );
+    if (newHTML !== cell.innerHTML) cell.innerHTML = newHTML;
+  });
+
+  // 绑定 .tw 点击事件
+  document.querySelectorAll('.tw:not([data-tw-bound])').forEach(el => {
+    el.dataset.twBound = '1';
+    el.addEventListener('click', function(e) {
+      if (playerState === 'playing') return;
+      e.stopPropagation();
+      const word = this.getAttribute('data-tw') || this.textContent.trim();
+      speakWord(word, this);
+      showToast('🔊 ' + word);
+    });
+  });
+
+  // 统计词卡总数（仅 data-speak 的卡，不含表格）
+  const activeTab = document.querySelector('.tc.active') || document;
+  const total = activeTab.querySelectorAll('[data-speak]').length;
   document.getElementById('player-total').textContent = total;
   document.getElementById('player-tot2').textContent = total;
 }
@@ -1022,12 +1075,8 @@ function toggleSec(id) {
   const btn = el.previousElementSibling;
   if (el.classList.contains('visible')) {
     btn.textContent = '🙈 隐藏答案'; btn.style.background = '#d97706';
-    el.querySelectorAll('.av:not(.spk)').forEach(ev => {
-      ev.classList.add('spk'); ev.title = '点击朗读';
-      ev.addEventListener('click', function(e) {
-        e.stopPropagation(); speakWord(this.textContent.trim(), this); showToast('🔊 ' + this.textContent.trim());
-      });
-    });
+    // 重新绑定新出现的元素
+    setTimeout(bindCards, 50);
   } else { btn.textContent = '✅ 显示答案'; btn.style.background = '#057a55'; }
 }
 
